@@ -1,0 +1,36 @@
+/* Custom styles for Phishing Detection System */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main.container {
+    flex: 1;
+}
+
+/* URL scan result cards */
+.scan-result-card.result-safe,
+#scanResult .result-safe {
+    border-left: 4px solid #198754;
+    background: #f0faf4;
+}
+
+.scan-result-card.result-phishing,
+#scanResult .result-phishing {
+    border-left: 4px solid #dc3545;
+    background: #fff5f5;
+}
+
+.scan-result-card {
+    border-width: 1px;
+    border-style: solid;
+}
+
+.text-truncate {
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

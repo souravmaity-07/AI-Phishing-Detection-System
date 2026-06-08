@@ -1,0 +1,86 @@
+{# Bootstrap result card — phishing / safe scan output #}
+{% set is_phishing = result.label == 'phishing' %}
+{% set risk = result.risk_score|default(0) %}
+{% set bar_class = 'danger' if risk >= 70 else 'warning' if risk >= 40 else 'success' %}
+
+<div class="result-card-dark {{ 'is-phishing' if is_phishing else 'is-safe' }}">
+    <div class="result-header">
+        <div class="result-status-icon">
+            {% if is_phishing %}
+            <i class="bi bi-exclamation-octagon-fill text-danger"></i>
+            {% else %}
+            <i class="bi bi-shield-check text-success"></i>
+            {% endif %}
+        </div>
+        <div class="flex-grow-1">
+            <span class="result-badge badge-{{ result.label }}">{{ result.label|upper }}</span>
+            <p class="result-message mb-0">{{ result.message }}</p>
+        </div>
+        {% if result.scan_id %}
+        <span class="result-id badge bg-secondary">#{{ result.scan_id }}</span>
+        {% endif %}
+    </div>
+
+    <div class="result-url">
+        <small class="text-muted d-block mb-1">Analyzed URL</small>
+        <code class="d-block text-break">{{ result.url }}</code>
+    </div>
+
+    <div class="risk-meter">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="fw-semibold">Risk Score</span>
+            <span class="risk-value risk-{{ bar_class }}">{{ risk }}%</span>
+        </div>
+        <div class="progress cyber-progress" role="progressbar"
+             aria-valuenow="{{ risk }}" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar bg-{{ bar_class }}" style="width: {{ risk }}%"></div>
+        </div>
+        <div class="d-flex justify-content-between mt-1">
+            <small class="text-muted">
+                Level: <strong class="text-{{ bar_class }}">{{ result.risk_level|upper }}</strong>
+            </small>
+            {% if result.model_name %}
+            <small class="text-muted">Model: {{ result.model_name }}</small>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="row g-2 result-metrics">
+        <div class="col-4">
+            <div class="metric-box">
+                <small>Confidence</small>
+                <strong>{{ result.confidence }}%</strong>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="metric-box">
+                <small>Phishing</small>
+                <strong class="text-danger">{{ result.phishing_probability }}%</strong>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="metric-box">
+                <small>Safe</small>
+                <strong class="text-success">{{ result.safe_probability }}%</strong>
+            </div>
+        </div>
+    </div>
+
+    {% if result.details %}
+    <div class="result-details">
+        <h6 class="mb-2"><i class="bi bi-list-check"></i> Analysis Details</h6>
+        <ul class="mb-0">
+            {% for detail in result.details %}
+            <li>{{ detail }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    {% if is_phishing %}
+    <div class="alert alert-danger mb-0 mt-3 py-2" role="alert">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <strong>Warning:</strong> Do not enter credentials or download files from this URL.
+    </div>
+    {% endif %}
+</div>

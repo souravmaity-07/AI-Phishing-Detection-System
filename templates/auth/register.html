@@ -1,0 +1,91 @@
+{% extends 'layouts/auth.html' %}
+{% block title %}Register{% endblock %}
+
+{% block auth_content %}
+<div class="auth-card">
+    <div class="auth-card-header">
+        <i class="bi bi-person-plus"></i>
+        <h1>Create Account</h1>
+        <p class="text-muted mb-0">Register to use URL scanner &amp; dashboard</p>
+    </div>
+
+    <div class="auth-card-body">
+        <form method="POST" action="{{ url_for('auth.register') }}" novalidate>
+            <div class="mb-3">
+                <label for="name" class="form-label">Full name</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                    <input
+                        type="text"
+                        class="form-control cyber-input"
+                        id="name"
+                        name="name"
+                        placeholder="Your name"
+                        value="{{ request.form.get('name', '') }}"
+                        required
+                        minlength="2"
+                        autofocus
+                    >
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email address</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                    <input
+                        type="email"
+                        class="form-control cyber-input"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        value="{{ request.form.get('email', '') }}"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                    <input
+                        type="password"
+                        class="form-control cyber-input"
+                        id="password"
+                        name="password"
+                        placeholder="Min. 6 characters"
+                        required
+                        minlength="6"
+                    >
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="confirm_password" class="form-label">Confirm password</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                    <input
+                        type="password"
+                        class="form-control cyber-input"
+                        id="confirm_password"
+                        name="confirm_password"
+                        placeholder="Repeat password"
+                        required
+                        minlength="6"
+                    >
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-scan w-100 mb-3">
+                <i class="bi bi-person-check"></i> Create Account
+            </button>
+        </form>
+
+        <p class="text-center mb-0 text-muted">
+            Already registered?
+            <a href="{{ url_for('auth.login') }}" class="auth-link">Login here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

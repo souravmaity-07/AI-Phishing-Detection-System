@@ -1,0 +1,53 @@
+{% extends 'layouts/dashboard.html' %}
+{% block title %}Email History{% endblock %}
+{% block page_title %}Email Analysis History{% endblock %}
+
+{% block content %}
+<div class="cyber-card">
+    <div class="cyber-card-header">
+        <h2><i class="bi bi-clock-history"></i> Email Analyses</h2>
+        <a href="{{ url_for('email.email_page') }}" class="btn btn-sm btn-scan">New Analysis</a>
+    </div>
+    <div class="cyber-card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover cyber-table mb-0">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Subject</th>
+                        <th>Sender</th>
+                        <th>Risk Score</th>
+                        <th>Links</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in history %}
+                    <tr>
+                        <td>{{ row.id }}</td>
+                        <td class="text-truncate-cell">{{ row.subject or '-' }}</td>
+                        <td><small>{{ row.sender or '-' }}</small></td>
+                        <td>
+                            {% set rs = row.risk_score or 0 %}
+                            <span class="risk-pill risk-{{ 'high' if rs >= 70 else 'mid' if rs >= 40 else 'low' }}">
+                                {{ rs|round(1) }}%
+                            </span>
+                        </td>
+                        <td>{{ row.suspicious_count }}/{{ row.link_count }}</td>
+                        <td><small class="text-muted">{{ row.analyzed_at }}</small></td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">No email analyses yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/sidebar.js') }}"></script>
+{% endblock %}

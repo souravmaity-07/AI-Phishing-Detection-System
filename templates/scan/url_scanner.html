@@ -1,0 +1,104 @@
+{% extends 'layouts/dashboard.html' %}
+{% block title %}URL Scanner{% endblock %}
+{% block page_title %}Phishing URL Scanner{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Main scanner -->
+    <div class="col-lg-8">
+        <div class="cyber-card scanner-card">
+            <div class="cyber-card-header">
+                <h2><i class="bi bi-radar"></i> Phishing URL Scanner</h2>
+                <span class="badge bg-cyan-glow">Random Forest ML</span>
+            </div>
+            <div class="cyber-card-body">
+                <p class="text-muted mb-4">
+                    Enter a URL to analyze. Results are saved to your
+                    <strong>SQLite scan history</strong> when logged in.
+                </p>
+
+                <form id="scanForm" method="POST" action="{{ url_for('scan.scan_page') }}">
+                    <label for="urlInput" class="form-label">Target URL</label>
+                    <div class="input-group input-group-lg scanner-input-group mb-3">
+                        <span class="input-group-text"><i class="bi bi-globe2"></i></span>
+                        <input
+                            type="url"
+                            name="url"
+                            id="urlInput"
+                            class="form-control cyber-input"
+                            placeholder="https://suspicious-site.example/login"
+                            value="{{ request.form.get('url', '') }}"
+                            required
+                            autocomplete="off"
+                        >
+                        <button type="submit" class="btn btn-scan" id="scanBtn">
+                            <i class="bi bi-lightning-charge-fill"></i>
+                            <span class="d-none d-sm-inline">Scan URL</span>
+                            <span class="d-sm-none">Scan</span>
+                        </button>
+                    </div>
+                    <small class="text-muted">
+                        <i class="bi bi-info-circle"></i>
+                        Supports http:// and https:// links. AJAX scan also available.
+                    </small>
+                </form>
+
+                {% if result and result.success %}
+                <div class="mt-4">
+                    <h5 class="mb-3"><i class="bi bi-clipboard-data"></i> Scan Result</h5>
+                    {% include 'scan/_result_card_dark.html' %}
+                </div>
+                {% elif result and not result.success %}
+                <div class="alert alert-warning cyber-alert mt-4" role="alert">
+                    <i class="bi bi-exclamation-triangle"></i> {{ result.message }}
+                </div>
+                {% endif %}
+
+                <div id="scanResult" class="d-none mt-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tips sidebar -->
+    <div class="col-lg-4">
+        <div class="cyber-card mb-4">
+            <div class="cyber-card-header">
+                <h2><i class="bi bi-lightbulb"></i> How It Works</h2>
+            </div>
+            <div class="cyber-card-body">
+                <ol class="scan-tips-list mb-0">
+                    <li>URL features are extracted (length, HTTPS, keywords, etc.)</li>
+                    <li>ML model predicts <span class="text-danger">phishing</span> or <span class="text-success">safe</span></li>
+                    <li>Confidence and risk score are displayed</li>
+                    <li>Result is stored in SQLite for history</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="cyber-card">
+            <div class="cyber-card-header">
+                <h2><i class="bi bi-shield-exclamation"></i> Red Flags</h2>
+            </div>
+            <div class="cyber-card-body">
+                <ul class="list-unstyled mb-0 red-flags-list">
+                    <li><i class="bi bi-dot text-danger"></i> IP address in URL</li>
+                    <li><i class="bi bi-dot text-danger"></i> Login / verify keywords</li>
+                    <li><i class="bi bi-dot text-danger"></i> Link shorteners</li>
+                    <li><i class="bi bi-dot text-danger"></i> Missing HTTPS</li>
+                    <li><i class="bi bi-dot text-danger"></i> Excessive subdomains</li>
+                </ul>
+            </div>
+        </div>
+
+        <a href="{{ url_for('scan.scan_history') }}" class="btn btn-outline-cyan w-100 mt-3">
+            <i class="bi bi-clock-history"></i> View Scan History
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/sidebar.js') }}"></script>
+<script src="{{ url_for('static', filename='js/scan_result.js') }}"></script>
+<script src="{{ url_for('static', filename='js/url_scanner.js') }}"></script>
+{% endblock %}

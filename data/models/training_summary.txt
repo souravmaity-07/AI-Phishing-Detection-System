@@ -1,0 +1,74 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                          PHISHING DETECTION PROJECT                          ║
+║                         Training Summary Report                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📊 DATASET INFORMATION
+─────────────────────────────────────────────────────────────────────────────────
+  • Total Records:                      235,795
+  • Legitimate URLs (0):                100,945
+  • Phishing URLs (1):                  134,850
+  • Features Used:                           50
+  • Class Balance:                        57.2% phishing
+
+🔧 TRAINING CONFIGURATION
+─────────────────────────────────────────────────────────────────────────────────
+  • Train/Test Split:           80.0% / 20.0% (stratified)
+  • Training Samples:                   188,636
+  • Testing Samples:                     47,159
+  • Random State:                                   42
+  • Feature Scaling:            StandardScaler
+
+🏆 BEST PERFORMING MODEL: Random Forest
+─────────────────────────────────────────────────────────────────────────────────
+  • Accuracy:                           100.00%
+  • Precision:                          100.00%
+  • Recall:                             100.00%
+  • F1 Score:                           100.00%
+
+📈 CONFUSION MATRIX (Best Model)
+─────────────────────────────────────────────────────────────────────────────────
+                             Predicted
+                        Legitimate    Phishing
+  Actual Legitimate          20188             1
+  Actual Phishing                0         26970
+
+📊 ALL MODELS COMPARISON
+─────────────────────────────────────────────────────────────────────────────────
+
+  Random Forest
+    ├─ Accuracy:  100.00%
+    ├─ Precision: 100.00%
+    ├─ Recall:    100.00%
+    └─ F1 Score:  100.00%
+
+  Logistic Regression
+    ├─ Accuracy:   99.99%
+    ├─ Precision:  99.98%
+    ├─ Recall:    100.00%
+    └─ F1 Score:   99.99%
+
+  Gaussian Naive Bayes
+    ├─ Accuracy:   99.95%
+    ├─ Precision:  99.97%
+    ├─ Recall:     99.94%
+    └─ F1 Score:   99.96%
+
+💾 GENERATED FILES
+─────────────────────────────────────────────────────────────────────────────────
+  • Best Model:                 data/models/phishing_model.joblib
+  • Feature Scaler:             data/models/scaler.joblib
+  • Comparison Report:          data/models/model_comparison_report.json
+  
+📈 GENERATED CHARTS
+─────────────────────────────────────────────────────────────────────────────────
+  • Accuracy Comparison:        data/models/charts/accuracy_comparison.png
+  • Precision Comparison:       data/models/charts/precision_comparison.png
+  • Recall Comparison:          data/models/charts/recall_comparison.png
+  • F1 Score Comparison:        data/models/charts/f1_comparison.png
+  • Confusion Matrices:         data/models/charts/confusion_matrices.png
+  • All Metrics Comparison:     data/models/charts/all_metrics_comparison.png
+
+✅ TRAINING COMPLETED SUCCESSFULLY
+═════════════════════════════════════════════════════════════════════════════════

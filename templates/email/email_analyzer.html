@@ -1,0 +1,76 @@
+{% extends 'layouts/dashboard.html' %}
+{% block title %}Email Analyzer{% endblock %}
+{% block page_title %}Email Phishing Analyzer{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-xl-8">
+        <div class="cyber-card scanner-card">
+            <div class="cyber-card-header">
+                <h2><i class="bi bi-envelope-exclamation"></i> Analyze Email</h2>
+                <span class="badge bg-cyan-glow">Keyword + URL Scan</span>
+            </div>
+            <div class="cyber-card-body">
+                <p class="text-muted mb-3">
+                    Detects <strong>suspicious keywords</strong>,
+                    <strong>fake login phrases</strong>, and scans embedded URLs with ML.
+                </p>
+
+                <form id="emailForm">
+                    <div class="mb-3">
+                        <label class="form-label" for="sender">Sender Email</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person"></i></span>
+                            <input type="email" class="form-control cyber-input" id="sender" name="sender"
+                                   placeholder="sender@example.com">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="subject">Subject</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-chat-left-text"></i></span>
+                            <input type="text" class="form-control cyber-input" id="subject" name="subject"
+                                   placeholder="URGENT: Verify your account">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="body">Email Body</label>
+                        <textarea class="form-control cyber-input" id="body" name="body" rows="8"
+                                  placeholder="Paste full email content here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-scan">
+                        <i class="bi bi-shield-exclamation"></i> Analyze Email
+                    </button>
+                </form>
+
+                <div id="emailResult" class="d-none mt-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="cyber-card">
+            <div class="cyber-card-header">
+                <h2><i class="bi bi-info-circle"></i> What We Check</h2>
+            </div>
+            <div class="cyber-card-body">
+                <ul class="list-unstyled mb-0 small text-muted">
+                    <li class="mb-2"><i class="bi bi-check2 text-cyan"></i> Suspicious keywords (urgent, winner, suspended…)</li>
+                    <li class="mb-2"><i class="bi bi-check2 text-cyan"></i> Fake login phrases (verify password, sign in…)</li>
+                    <li class="mb-2"><i class="bi bi-check2 text-cyan"></i> Sender email spoofing patterns</li>
+                    <li class="mb-2"><i class="bi bi-check2 text-cyan"></i> Phishing URLs (ML model)</li>
+                    <li><i class="bi bi-check2 text-cyan"></i> Combined risk score 0–100%</li>
+                </ul>
+            </div>
+        </div>
+        <a href="{{ url_for('email.email_history') }}" class="btn btn-outline-cyan w-100 mt-3">
+            View Email History
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/sidebar.js') }}"></script>
+<script src="{{ url_for('static', filename='js/email_analyzer.js') }}"></script>
+{% endblock %}

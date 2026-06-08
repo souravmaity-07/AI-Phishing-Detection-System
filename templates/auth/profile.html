@@ -1,0 +1,43 @@
+{% extends 'layouts/dashboard.html' %}
+{% block title %}Profile{% endblock %}
+{% block page_title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="cyber-card">
+            <div class="cyber-card-header">
+                <h2><i class="bi bi-person-circle"></i> Account Profile</h2>
+            </div>
+            <div class="cyber-card-body">
+                {% if user %}
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 text-muted">Name</dt>
+                    <dd class="col-sm-8">{{ user.name }}</dd>
+                    <dt class="col-sm-4 text-muted">Email</dt>
+                    <dd class="col-sm-8">{{ user.email }}</dd>
+                    <dt class="col-sm-4 text-muted">Role</dt>
+                    <dd class="col-sm-8">
+                        <span class="badge bg-{{ 'warning' if user.role == 'admin' else 'secondary' }}">
+                            {{ user.role }}
+                        </span>
+                    </dd>
+                    <dt class="col-sm-4 text-muted">Joined</dt>
+                    <dd class="col-sm-8">{{ user.created_at }}</dd>
+                </dl>
+                {% else %}
+                <p class="text-muted">Profile not found.</p>
+                {% endif %}
+                <hr>
+                <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-danger btn-sm">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/sidebar.js') }}"></script>
+{% endblock %}

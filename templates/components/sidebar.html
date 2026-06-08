@@ -1,0 +1,70 @@
+<!-- Sidebar navigation — cybersecurity dashboard -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <i class="bi bi-shield-lock-fill text-cyan"></i>
+        <span>PhishGuard</span>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="{{ url_for('dashboard.home') }}"
+           class="sidebar-link {% if active_page|default('') == 'dashboard' %}active{% endif %}">
+            <i class="bi bi-speedometer2"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="{{ url_for('scan.scan_page') }}"
+           class="sidebar-link {% if active_page|default('') == 'scan' %}active{% endif %}">
+            <i class="bi bi-link-45deg"></i>
+            <span>URL Scanner</span>
+        </a>
+        <a href="{{ url_for('scan.scan_history') }}"
+           class="sidebar-link {% if active_page|default('') == 'history' %}active{% endif %}">
+            <i class="bi bi-clock-history"></i>
+            <span>Scan History</span>
+        </a>
+        <a href="{{ url_for('email.email_page') }}"
+           class="sidebar-link {% if active_page|default('') == 'email' %}active{% endif %}">
+            <i class="bi bi-envelope-exclamation"></i>
+            <span>Email Analyzer</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <span class="sidebar-label">System</span>
+
+        <a href="{{ url_for('main.how_it_works') }}" class="sidebar-link">
+            <i class="bi bi-cpu"></i>
+            <span>How It Works</span>
+        </a>
+        <a href="{{ url_for('auth.profile') }}"
+           class="sidebar-link {% if active_page|default('') == 'profile' %}active{% endif %}">
+            <i class="bi bi-person"></i>
+            <span>Profile</span>
+        </a>
+        <a href="{{ url_for('main.about') }}" class="sidebar-link">
+            <i class="bi bi-info-circle"></i>
+            <span>About</span>
+        </a>
+        {% if session.get('role') == 'admin' %}
+        <a href="{{ url_for('admin.admin_home') }}"
+           class="sidebar-link {% if active_page|default('') == 'admin' %}active{% endif %}">
+            <i class="bi bi-gear-fill"></i>
+            <span>Admin Panel</span>
+        </a>
+        {% endif %}
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="sidebar-user">
+            <i class="bi bi-person-circle"></i>
+            <div>
+                <small class="text-muted d-block">Logged in as</small>
+                <strong>{{ session.get('user_name', 'User') }}</strong>
+            </div>
+        </div>
+        <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-danger btn-sm w-100 mt-2">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </div>
+</aside>
+
+<!-- Mobile overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>

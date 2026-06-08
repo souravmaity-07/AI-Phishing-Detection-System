@@ -1,0 +1,95 @@
+{% extends 'layouts/dashboard.html' %}
+{% block title %}Admin Panel{% endblock %}
+{% block page_title %}Admin Panel{% endblock %}
+
+{% block content %}
+{% set admin_tab = 'overview' %}
+{% include 'components/admin_nav.html' %}
+
+<div class="cyber-card mb-4">
+    <div class="cyber-card-body d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div>
+            <h2 class="h5 mb-1"><i class="bi bi-gear-fill text-cyan"></i> System Administration</h2>
+            <p class="text-muted mb-0">Manage users and monitor activity across the platform.</p>
+        </div>
+        <span class="badge bg-cyan-glow">Admin Only</span>
+    </div>
+</div>
+
+<!-- System stats -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-icon bg-cyan-soft"><i class="bi bi-people"></i></div>
+            <div>
+                <h3 class="stat-value">{{ overview.total_users }}</h3>
+                <p class="stat-label">Registered Users</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-icon bg-cyan-soft"><i class="bi bi-search"></i></div>
+            <div>
+                <h3 class="stat-value">{{ overview.total_scans }}</h3>
+                <p class="stat-label">Total URL Scans</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card stat-danger">
+            <div class="stat-icon bg-danger-soft"><i class="bi bi-exclamation-triangle"></i></div>
+            <div>
+                <h3 class="stat-value text-danger">{{ overview.phishing_detected }}</h3>
+                <p class="stat-label">Phishing Detected</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-icon bg-purple-soft"><i class="bi bi-envelope"></i></div>
+            <div>
+                <h3 class="stat-value">{{ overview.total_email_analyses }}</h3>
+                <p class="stat-label">Email Analyses</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="cyber-card h-100">
+            <div class="cyber-card-header">
+                <h2><i class="bi bi-people"></i> User Management</h2>
+            </div>
+            <div class="cyber-card-body">
+                <p class="text-muted">
+                    View all registered accounts, roles, and registration dates from SQLite.
+                </p>
+                <a href="{{ url_for('admin.manage_users') }}" class="btn btn-scan">
+                    <i class="bi bi-person-lines-fill"></i> Manage Users
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="cyber-card h-100">
+            <div class="cyber-card-header">
+                <h2><i class="bi bi-journal-text"></i> Activity Logs</h2>
+            </div>
+            <div class="cyber-card-body">
+                <p class="text-muted">
+                    Audit login, register, and logout events stored in the activity_logs table.
+                </p>
+                <a href="{{ url_for('admin.view_logs') }}" class="btn btn-outline-cyan">
+                    <i class="bi bi-list-ul"></i> View Logs
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/sidebar.js') }}"></script>
+{% endblock %}

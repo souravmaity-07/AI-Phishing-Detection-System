@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Home - PhishGuard{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-5 fw-bold">AI Phishing URL Detection</h1>
+    <p class="lead text-muted">Protect yourself from phishing attacks using Machine Learning</p>
+    {% if not session.get('user_id') %}
+    <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg me-2">Get Started</a>
+    <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary btn-lg">Login</a>
+    {% else %}
+    <a href="{{ url_for('dashboard.home') }}" class="btn btn-primary btn-lg me-2">Open Dashboard</a>
+    <a href="{{ url_for('scan.scan_page') }}" class="btn btn-outline-primary btn-lg">Scan URL</a>
+    <a href="{{ url_for('email.email_page') }}" class="btn btn-outline-primary btn-lg">Analyze Email</a>
+    {% endif %}
+</div>
+<div class="row g-4 mt-3">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">URL Scanner</h5>
+                <p class="card-text">Check any link before you click. ML model analyzes URL structure and patterns.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Email Analyzer</h5>
+                <p class="card-text">Paste email content to detect suspicious links and phishing indicators.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Scan History</h5>
+                <p class="card-text">Track all your scans and build awareness of online threats over time.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

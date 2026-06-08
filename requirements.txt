@@ -1,0 +1,22 @@
+# Web Framework
+Flask>=3.0.0
+Werkzeug>=3.0.0
+
+# Machine Learning
+scikit-learn>=1.3.0
+pandas>=2.0.0
+numpy>=1.24.0
+joblib>=1.3.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# URL / Email parsing
+validators==0.34.0
+tldextract==5.1.2
+beautifulsoup4==4.12.3
+
+# Security
+python-dotenv==1.0.1
+
+# Development (optional)
+# pytest==8.3.2

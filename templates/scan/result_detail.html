@@ -1,0 +1,54 @@
+{% extends 'layouts/dashboard.html' %}
+{% block title %}Scan Result #{{ result.scan_id }}{% endblock %}
+{% block page_title %}Scan Result{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb breadcrumb-cyber">
+                <li class="breadcrumb-item">
+                    <a href="{{ url_for('dashboard.home') }}">Dashboard</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a href="{{ url_for('scan.scan_history') }}">History</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    Scan #{{ result.scan_id }}
+                </li>
+            </ol>
+        </nav>
+
+        <div class="cyber-card">
+            <div class="cyber-card-header">
+                <h2><i class="bi bi-clipboard-data"></i> Phishing Scan Result</h2>
+                {% if result.scanned_at %}
+                <small class="text-muted">
+                    <i class="bi bi-clock"></i> {{ result.scanned_at }}
+                </small>
+                {% endif %}
+            </div>
+            <div class="cyber-card-body">
+                {% include 'scan/_result_card_dark.html' %}
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+            <a href="{{ url_for('scan.scan_history') }}" class="btn btn-outline-cyan">
+                <i class="bi bi-arrow-left"></i> Back to History
+            </a>
+            <a href="{{ url_for('scan.scan_page') }}" class="btn btn-scan">
+                <i class="bi bi-radar"></i> Scan Another URL
+            </a>
+            <a href="{{ url_for('dashboard.home') }}" class="btn btn-outline-secondary">
+                <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/sidebar.js') }}"></script>
+{% endblock %}

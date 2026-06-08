@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}How It Works{% endblock %}
+{% block content %}
+<h2>How It Works</h2>
+<ol class="list-group list-group-numbered">
+    <li class="list-group-item">User submits a URL or email content</li>
+    <li class="list-group-item">System extracts security-related features (length, HTTPS, keywords, etc.)</li>
+    <li class="list-group-item">ML model (Random Forest) predicts phishing or safe</li>
+    <li class="list-group-item">Result is saved to SQLite and shown on dashboard</li>
+</ol>
+{% endblock %}

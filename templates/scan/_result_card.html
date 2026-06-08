@@ -1,0 +1,82 @@
+{# Reusable scan result card — used by form POST and built by JavaScript #}
+{% set is_phishing = result.label == 'phishing' %}
+{% set card_class = 'result-phishing border-danger' if is_phishing else 'result-safe border-success' %}
+{% set badge_class = 'danger' if is_phishing else 'success' %}
+{% set risk = result.risk_score|default(0) %}
+
+<div class="card {{ card_class }} shadow-sm scan-result-card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+                <h4 class="mb-1">
+                    <span class="badge bg-{{ badge_class }} fs-6">
+                        {{ result.label|upper }}
+                    </span>
+                </h4>
+                <p class="mb-0 text-muted">{{ result.message }}</p>
+            </div>
+            {% if result.scan_id %}
+            <small class="text-muted">Saved as scan #{{ result.scan_id }}</small>
+            {% endif %}
+        </div>
+
+        <hr>
+
+        <p class="mb-2"><strong>URL:</strong> <code class="text-break">{{ result.url }}</code></p>
+
+        <!-- Risk Score Meter -->
+        <div class="mb-3">
+            <div class="d-flex justify-content-between">
+                <strong>Risk Score</strong>
+                <span class="fw-bold">{{ risk }}%</span>
+            </div>
+            <div class="progress" style="height: 22px;">
+                <div
+                    class="progress-bar {% if risk >= 70 %}bg-danger{% elif risk >= 40 %}bg-warning{% else %}bg-success{% endif %}"
+                    role="progressbar"
+                    style="width: {{ risk }}%;"
+                    aria-valuenow="{{ risk }}"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                >{{ risk }}%</div>
+            </div>
+            <small class="text-muted">
+                Risk level: <strong>{{ result.risk_level|upper }}</strong>
+            </small>
+        </div>
+
+        <div class="row g-2 mb-3">
+            <div class="col-sm-4">
+                <div class="p-2 bg-light rounded text-center">
+                    <small class="text-muted d-block">Confidence</small>
+                    <strong>{{ result.confidence }}%</strong>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="p-2 bg-light rounded text-center">
+                    <small class="text-muted d-block">Phishing %</small>
+                    <strong class="text-danger">{{ result.phishing_probability }}%</strong>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="p-2 bg-light rounded text-center">
+                    <small class="text-muted d-block">Safe %</small>
+                    <strong class="text-success">{{ result.safe_probability }}%</strong>
+                </div>
+            </div>
+        </div>
+
+        {% if result.model_name %}
+        <p class="small text-muted mb-2">Model: {{ result.model_name }}</p>
+        {% endif %}
+
+        {% if result.details %}
+        <h6>Analysis Details</h6>
+        <ul class="mb-0">
+            {% for detail in result.details %}
+            <li>{{ detail }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+</div>

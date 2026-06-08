@@ -1,0 +1,21 @@
+<!-- Admin panel sub-navigation -->
+<ul class="nav nav-pills admin-nav-pills mb-4">
+    <li class="nav-item">
+        <a class="nav-link {% if admin_tab|default('') == 'overview' %}active{% endif %}"
+           href="{{ url_for('admin.admin_home') }}">
+            <i class="bi bi-speedometer2"></i> Overview
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if admin_tab|default('') == 'users' %}active{% endif %}"
+           href="{{ url_for('admin.manage_users') }}">
+            <i class="bi bi-people"></i> Users
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if admin_tab|default('') == 'logs' %}active{% endif %}"
+           href="{{ url_for('admin.view_logs') }}">
+            <i class="bi bi-journal-text"></i> Activity Logs
+        </a>
+    </li>
+</ul>

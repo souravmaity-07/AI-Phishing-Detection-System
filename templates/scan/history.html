@@ -1,0 +1,76 @@
+{% extends 'layouts/dashboard.html' %}
+{% block title %}Scan History{% endblock %}
+{% block page_title %}Scan History{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon bg-cyan-soft"><i class="bi bi-list-ul"></i></div>
+            <div><h3 class="stat-value">{{ total }}</h3><p class="stat-label">Total Scans</p></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card stat-danger">
+            <div class="stat-icon bg-danger-soft"><i class="bi bi-exclamation-triangle"></i></div>
+            <div><h3 class="stat-value text-danger">{{ phishing_count }}</h3><p class="stat-label">Phishing</p></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card stat-success">
+            <div class="stat-icon bg-success-soft"><i class="bi bi-shield-check"></i></div>
+            <div><h3 class="stat-value text-success">{{ safe_count }}</h3><p class="stat-label">Safe</p></div>
+        </div>
+    </div>
+</div>
+
+<div class="cyber-card">
+    <div class="cyber-card-header">
+        <h2><i class="bi bi-clock-history"></i> SQLite Scan History</h2>
+        <a href="{{ url_for('scan.scan_page') }}" class="btn btn-sm btn-scan">New Scan</a>
+    </div>
+    <div class="cyber-card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover cyber-table mb-0">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>URL</th>
+                        <th>Result</th>
+                        <th>Risk Score</th>
+                        <th>Confidence</th>
+                        <th>Date</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in history %}
+                    <tr>
+                        <td>{{ row.id }}</td>
+                        <td class="text-truncate-cell" title="{{ row.url }}">{{ row.url }}</td>
+                        <td><span class="badge badge-{{ row.label }}">{{ row.label }}</span></td>
+                        <td>
+                            {% set rs = row.risk_score or 0 %}
+                            <span class="risk-pill risk-{{ 'high' if rs >= 70 else 'mid' if rs >= 40 else 'low' }}">{{ rs|round(1) }}%</span>
+                        </td>
+                        <td>{{ (row.confidence * 100)|round(1) if row.confidence <= 1 else row.confidence|round(1) }}%</td>
+                        <td><small class="text-muted">{{ row.scanned_at }}</small></td>
+                        <td>
+                            <a href="{{ url_for('scan.scan_result_detail', scan_id=row.id) }}" class="btn btn-sm btn-outline-cyan">View</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-5">No scans yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/sidebar.js') }}"></script>
+{% endblock %}
